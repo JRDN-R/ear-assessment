@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>Ear assessment | Otoscope gallery</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5.36c0-1.75 1.43-2.5 2.95-1.62l11.11 6.52c1.51.88 1.51 2.6 0 3.48L8.95 20.26C7.43 21.14 6 20.4 6 18.64z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="5" y="3.6" width="5" height="16.8" rx="1.5"/><rect x="14" y="3.6" width="5" height="16.8" rx="1.5"/></g></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5 5M7.5 10.5h6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><use href="#minus"/><path d="M10.5 7.5v6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15.4 4l-8 8 8 8"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M8.6 4l8 8-8 8"/></symbol>
+</svg>
+<main>
+  <header>
+    <div><h1>Ear assessment</h1><p id="summary" aria-live="polite"></p></div>
+    <nav aria-label="Filter by ear">
+      <button data-ear="All" aria-pressed="true">All</button>
+      <button data-ear="Left" aria-pressed="false">Left</button>
+      <button data-ear="Right" aria-pressed="false">Right</button>
+    </nav>
+  </header>
+  <div id="grid" role="group" aria-label="Otoscope photos and videos"></div>
+  <noscript>Please enable JavaScript to view the gallery.</noscript>
+</main>
+<dialog id="viewer" aria-label="Full-screen media viewer">
+  <div id="stage">
+    <div id="track"></div>
+    <div class="error" role="status" hidden></div>
+  </div>
+  <div class="bar">
+    <button class="glass" id="close" aria-label="Close viewer" autofocus><svg><use href="#cross"/></svg></button>
+    <div id="status" aria-live="polite" aria-atomic="true"><strong id="ear"></strong><span id="count"></span></div>
+    <button class="glass" id="zoom" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+  </div>
+  <button class="glass arrow" id="prev" aria-label="Previous item"><svg><use href="#left"/></svg></button>
+  <button class="glass arrow" id="next" aria-label="Next item"><svg><use href="#right"/></svg></button>
+  <div class="tray">
+    <div class="playback" hidden>
+      <button id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
+      <span id="elapsed">0:00</span>
+      <input id="seek" type="range" min="0" max="100" step="0.01" value="0" aria-label="Seek in video">
+      <span id="total"></span>
+    </div>
+    <div id="strip" role="group" aria-label="Choose a photo or video"></div>
+  </div>
+</dialog>
+</body>
+</html>
